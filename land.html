@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONA Café - Donde cada taza cuenta una historia</title>
+    <link rel="icon" href="images/Screenshot 2026-02-07 172441.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --cream:#ead2c1; --terracotta:#944434;
+            --dark-brown:#6f2719; --sage:#6b7660; --olive:#a6a389;
+        }
+        body { font-family:'Work Sans',sans-serif; color:var(--dark-brown); background:var(--cream); overflow-x:hidden; }
+        html { scroll-behavior:smooth; }
+
+        /* ── WhatsApp float ── */
+        .wa-float {
+            position:fixed; bottom:30px; right:30px;
+            width:70px; height:70px; background:#25D366; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            font-size:2.5rem; box-shadow:0 8px 30px rgba(37,211,102,.4);
+            z-index:9999; text-decoration:none; transition:all .3s;
+            animation:pulse 2s infinite;
+        }
+        .wa-float:hover { transform:scale(1.1); box-shadow:0 12px 40px rgba(37,211,102,.6); }
+        @keyframes pulse { 0%,100%{box-shadow:0 8px 30px rgba(37,211,102,.4)} 50%{box-shadow:0 8px 40px rgba(37,211,102,.7)} }
+
+        /* ── Nav ── */
+        nav {
+            position:fixed; top:0; width:100%; padding:1rem 3rem;
+            display:flex; justify-content:space-between; align-items:center;
+            z-index:1000; background:rgba(234,210,193,.95);
+            backdrop-filter:blur(10px); box-shadow:0 2px 20px rgba(111,39,25,.05);
+        }
+        .logo-image { height:60px; width:auto; transition:transform .3s; }
+        .logo-image:hover { transform:scale(1.05); }
+        .nav-links { display:flex; gap:2.5rem; list-style:none; align-items:center; }
+        .nav-links a { color:var(--sage); text-decoration:none; font-weight:500; font-size:.95rem; transition:color .3s; }
+        .nav-links a:hover { color:var(--terracotta); }
+        .nav-wa {
+            background:#25D366; color:#fff; padding:.8rem 1.5rem; border-radius:50px;
+            display:flex; align-items:center; gap:.5rem; text-decoration:none;
+            font-weight:600; transition:all .3s;
+        }
+        .nav-wa:hover { background:#20BA5A; transform:translateY(-2px); }
+
+        /* ── Hero ── */
+        .hero {
+            min-height:100vh; display:flex; align-items:center;
+            padding:0 3rem; margin-top:80px;
+            background:linear-gradient(135deg,rgba(234,210,193,.5),rgba(166,163,137,.3));
+        }
+        .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; max-width:1400px; margin:0 auto; align-items:center; }
+        .hero-content h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(3.5rem,7vw,6rem); font-weight:700; color:var(--dark-brown); line-height:1; margin-bottom:1.5rem; }
+        .hero-content .sub { font-size:1.3rem; color:var(--sage); margin-bottom:2rem; font-weight:300; line-height:1.6; }
+        .hero-content p { font-size:1.1rem; color:var(--olive); line-height:1.8; margin-bottom:3rem; max-width:500px; }
+        .cta-group { display:flex; gap:1.5rem; flex-wrap:wrap; }
+        .btn-primary {
+            padding:1.2rem 2.8rem; background:var(--terracotta); color:#fff;
+            text-decoration:none; font-weight:600; font-size:1rem; border-radius:6px;
+            transition:all .3s; display:inline-block;
+        }
+        .btn-primary:hover { background:var(--dark-brown); transform:translateY(-2px); box-shadow:0 10px 30px rgba(111,39,25,.2); }
+        .btn-wa {
+            padding:1.2rem 2.8rem; background:#25D366; color:#fff;
+            text-decoration:none; font-weight:600; font-size:1rem; border-radius:6px;
+            transition:all .3s; display:inline-flex; align-items:center; gap:.8rem;
+        }
+        .btn-wa:hover { background:#20BA5A; transform:translateY(-2px); box-shadow:0 10px 30px rgba(37,211,102,.3); }
+        .hero-img { height:600px; border-radius:12px; overflow:hidden; box-shadow:0 20px 60px rgba(111,39,25,.15); }
+        .hero-img img { width:100%; height:100%; object-fit:cover; }
+
+        /* ── Section Header ── */
+        .sec-head { text-align:center; margin-bottom:3rem; }
+        .sec-head h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.8rem,5vw,4rem); color:var(--dark-brown); margin-bottom:.8rem; }
+        .sec-head p { font-size:1.15rem; color:var(--olive); max-width:600px; margin:0 auto; }
+        .sec-head.light h2 { color:var(--sage); }
+        .sec-head.light p  { color:var(--olive); }
+
+        /* ── CAROUSEL ── */
+        .carousel-wrap { position:relative; max-width:1200px; margin:0 auto; overflow:hidden; padding:0 28px; }
+        .carousel-track { display:flex; transition:transform .5s cubic-bezier(.4,0,.2,1); }
+        .carousel-slide { min-width:100%; padding:0 .75rem; }
+        @media(min-width:700px)  { .carousel-slide { min-width:50%; } }
+        @media(min-width:1024px) { .carousel-slide { min-width:33.3333%; } }
+
+        .carousel-btn {
+            position:absolute; top:50%; transform:translateY(-50%);
+            background:rgba(255,255,255,.9); border:none; width:48px; height:48px;
+            border-radius:50%; font-size:1.6rem; cursor:pointer; z-index:10;
+            display:flex; align-items:center; justify-content:center;
+            box-shadow:0 4px 14px rgba(0,0,0,.18); color:var(--dark-brown);
+            transition:background .25s, color .25s;
+        }
+        .carousel-btn:hover { background:var(--terracotta); color:#fff; }
+        .carousel-btn.prev { left:0; }
+        .carousel-btn.next { right:0; }
+
+        .carousel-dots { display:flex; justify-content:center; gap:.6rem; margin-top:1.8rem; }
+        .carousel-dots .dot {
+            width:12px; height:12px; border-radius:50%; background:var(--olive);
+            border:none; cursor:pointer; transition:background .3s, transform .3s;
+        }
+        .carousel-dots .dot.active { background:var(--terracotta); transform:scale(1.3); }
+        .dots-light .dot        { background:rgba(255,255,255,.4); }
+        .dots-light .dot.active { background:#fff; }
+
+        /* ── Equipment Cards ── */
+        .equipo-sec { padding:7rem 3rem; background:#fff; }
+        .equip-card {
+            background:var(--cream); border-radius:12px; overflow:hidden;
+            box-shadow:0 10px 40px rgba(111,39,25,.08);
+            transition:transform .35s, box-shadow .35s; height:100%;
+        }
+        .equip-card:hover { transform:translateY(-8px); box-shadow:0 20px 60px rgba(111,39,25,.15); }
+        .equip-card .card-img { height:260px; overflow:hidden; }
+        .equip-card .card-img img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+        .equip-card:hover .card-img img { transform:scale(1.08); }
+        .equip-card .card-body { padding:2rem; }
+        .equip-card .card-body h3 { font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--dark-brown); margin-bottom:.7rem; }
+        .equip-card .card-body p  { color:var(--sage); line-height:1.8; font-size:1.05rem; }
+
+        /* ── Food Cards ── */
+        .food-sec { padding:7rem 3rem; background:var(--cream); }
+        .food-card {
+            background:#fff; border-radius:12px; overflow:hidden; position:relative;
+            box-shadow:0 10px 40px rgba(111,39,25,.08);
+            transition:transform .35s, box-shadow .35s; height:100%;
+        }
+        .food-card:hover { transform:translateY(-8px); box-shadow:0 20px 60px rgba(111,39,25,.15); }
+        .food-card .card-img { height:240px; overflow:hidden; position:relative; }
+        .food-card .card-img img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+        .food-card:hover .card-img img { transform:scale(1.08); }
+        .food-badge {
+            position:absolute; top:15px; right:15px; background:var(--terracotta);
+            color:#fff; padding:.45rem 1rem; border-radius:50px;
+            font-size:.82rem; font-weight:600; z-index:2;
+        }
+        .food-card .card-body { padding:1.8rem; }
+        .food-card .card-body h4 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--dark-brown); margin-bottom:.5rem; }
+        .food-card .card-body p  { color:var(--sage); line-height:1.7; margin-bottom:.9rem; }
+        .food-price { font-size:1.35rem; font-weight:700; color:var(--terracotta); }
+
+        /* ── Bebidas Cards con imagen (igual comportamiento que Food) ── */
+        
+.bebida-card {
+    background:var(--sage);
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    height:100%;
+    box-shadow:0 10px 40px rgba(111,39,25,.08);
+    transition:transform .35s, box-shadow .35s;
+}
+
+
+.bebida-card:hover {
+    transform:translateY(-8px);
+    box-shadow:0 20px 60px rgba(111,39,25,.15);
+}
+
+.bebida-card .card-img {
+    height:240px;
+    overflow:hidden;
+    position:relative;
+}
+
+.bebida-card .card-img img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .4s;
+}
+
+.bebida-card:hover .card-img img {
+    transform:scale(1.08);  
+}
+
+/* Mantener estilo de texto para sección bebidas */
+.bebidas-sec .bebida-card .card-body {
+    padding:1.8rem;
+    background:var(--sage);
+    color:#fff;
+}
+
+.bebidas-sec .bebida-card h4 {
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.75rem;
+    color:var(--cream);
+}
+
+.bebidas-sec .bebida-card p {
+    color:rgba(255,255,255,.85);
+}
+
+.bebidas-sec .bebida-card .price {
+    display:inline-block;
+    background:#fff;
+    color:var(--terracotta);
+    font-size:1.45rem;
+    font-weight:600;
+    padding:.45rem 1.4rem;
+    border-radius:50px;
+}
+
+
+        /* ── CTA ── */
+        .cta-sec { padding:7rem 3rem; background:var(--terracotta); text-align:center; color:#fff; }
+        .cta-sec h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,5vw,3.5rem); margin-bottom:1.2rem; }
+        .cta-sec p  { font-size:1.2rem; margin-bottom:2.5rem; opacity:.95; line-height:1.7; max-width:750px; margin-left:auto; margin-right:auto; }
+        .cta-wa {
+            display:inline-flex; align-items:center; gap:1rem;
+            padding:1.4rem 3rem; background:#25D366; color:#fff;
+            text-decoration:none; font-weight:600; font-size:1.25rem;
+            border-radius:50px; box-shadow:0 10px 40px rgba(0,0,0,.2); transition:all .3s;
+        }
+        .cta-wa:hover { background:#20BA5A; transform:translateY(-3px); box-shadow:0 15px 50px rgba(0,0,0,.3); }
+
+        /* ── Contact ── */
+        .contact-sec { padding:7rem 3rem; background:var(--dark-brown); color:#fff; }
+        .contact-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; }
+        .contact-grid h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,5vw,3.8rem); color:var(--cream); margin-bottom:1.2rem; }
+        .contact-grid > div:first-child > p { font-size:1.1rem; color:rgba(234,210,193,.8); line-height:1.8; margin-bottom:2rem; }
+        .c-details { display:flex; flex-direction:column; gap:1.6rem; }
+        .c-item { display:flex; align-items:flex-start; gap:1.2rem; }
+        .c-icon { font-size:1.8rem; min-width:36px; color:var(--terracotta); }
+        .c-item h4 { font-size:1.1rem; color:var(--cream); margin-bottom:.3rem; font-weight:600; }
+        .c-item p  { font-size:.98rem; color:rgba(234,210,193,.7); margin:0; }
+        .map-box {
+            background:rgba(255,255,255,.05); padding:2.5rem; border-radius:12px;
+            border:1px solid rgba(234,210,193,.1); display:flex; flex-direction:column; gap:1.5rem;
+        }
+        .map-ph {
+            background:linear-gradient(135deg,var(--sage),var(--olive));
+            height:280px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:4rem;
+        }
+
+        /* ── Footer ── */
+        footer { background:#2a1410; color:var(--cream); padding:4rem 3rem 2rem; }
+        .footer-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:4rem; margin-bottom:2.5rem; }
+        .footer-logo { height:70px; width:auto; margin-bottom:1rem; }
+        .footer-grid p { color:rgba(234,210,193,.7); line-height:1.8; }
+        .footer-grid h4 { font-size:1.1rem; margin-bottom:1.2rem; color:var(--cream); font-weight:600; }
+        .footer-grid ul { list-style:none; }
+        .footer-grid ul li { margin-bottom:.7rem; }
+        .footer-grid ul li a { color:rgba(234,210,193,.7); text-decoration:none; transition:color .3s; }
+        .footer-grid ul li a:hover { color:var(--terracotta); }
+        .socials { display:flex; gap:1rem; margin-top:1.5rem; }
+        .socials a {
+            width:44px; height:44px; background:rgba(234,210,193,.1); border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            color:var(--cream); text-decoration:none; font-size:1.2rem; transition:all .3s;
+        }
+        .socials a:hover { background:var(--terracotta); transform:translateY(-3px); }
+        .footer-bot { text-align:center; padding-top:2rem; border-top:1px solid rgba(234,210,193,.1); color:rgba(234,210,193,.5); font-size:.88rem; }
+
+        /* ── Responsive ── */
+        @media(max-width:1024px){
+            .hero-grid,.contact-grid { grid-template-columns:1fr; gap:3rem; }
+            .hero-img { height:400px; }
+            .footer-grid { grid-template-columns:1fr; gap:2.5rem; }
+            nav { padding:1rem 1.5rem; }
+            .nav-links { gap:1.5rem; }
+        }
+        @media(max-width:768px){
+            .hero,.equipo-sec,.food-sec,.bebidas-sec,.cta-sec,.contact-sec { padding:4rem 1.2rem; }
+            .cta-group { flex-direction:column; }
+            .btn-primary,.btn-wa { width:100%; justify-content:center; text-align:center; }
+            .nav-links { display:none; }
+            .wa-float { bottom:20px; right:20px; width:58px; height:58px; font-size:2rem; }
+            .carousel-btn { width:38px; height:38px; font-size:1.1rem; }
+        }
+        
+
+
+    </style>
+</head>
+<body>
+
+<a href="https://wa.me/56933004410?text=Hola%20ONA%20Café" class="wa-float" target="_blank">💬</a>
+
+<!-- Nav -->
+<nav>
+    <img src="images/Screenshot 2026-02-07 172441.png" alt="" class="logo-image">
+    <img src="images/Screenshot 2026-02-02 183734.png " alt="ONA Café" class="logo-image">
+    <ul class="nav-links">
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#comida">Comida</a></li>
+        <li><a href="#bebidas">Bebidas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="https://wa.me/573101234567" target="_blank" class="nav-wa">💬 WhatsApp</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-grid">
+        <div class="hero-content">
+            <h1>Café de Especialidad</h1>
+            <p class="sub">Donde cada taza cuenta una historia</p>
+            <p>Como la tortuga, valoramos la paciencia y la calidad en cada paso. Desde el grano hasta tu taza, cada detalle importa.</p>
+            <div class="cta-group">
+                <a href="#bebidas" class="btn-primary">Ver Nuestro Menú</a>
+            </div>
+        </div>
+        <div class="hero-img">
+            <img src="images/coffee-4.jpg" alt="Interior ONA Café">
+        </div>
+    </div>
+</section>
+
+<!-- ===== EQUIPO carousel ===== -->
+<section id="nosotros" class="equipo-sec">
+    <div class="sec-head"><h2>Nuestro Equipo</h2><p>Tecnología de punta para el café perfecto</p></div>
+    <div class="carousel-wrap">
+        <button class="carousel-btn prev" data-carousel="equipo">&#8249;</button>
+        <div class="carousel-track" id="track-equipo">
+            <div class="carousel-slide"><div class="equip-card">
+                <div class="card-img"><img src="images/expresso.jpg" alt="Espresso"></div>
+                <div class="card-body"><h3>Máquinas de Espresso</h3><p>Equipos profesionales de última generación que garantizan la extracción perfecta en cada shot. Temperatura y presión controladas con precisión.</p></div>
+            </div></div>
+            <div class="carousel-slide"><div class="equip-card">
+                <div class="card-img"><img src="images/variedad.jpg" alt="Alternativos"></div>
+                <div class="card-body"><h3>Métodos Alternativos</h3><p>Pour over, Chemex, V60 y más. Múltiples métodos de preparación para resaltar las características únicas de cada origen de café.</p></div>
+            </div></div>
+            <div class="carousel-slide"><div class="equip-card">
+                <div class="card-img"><img src="images/coffe beans.jpg" alt="Granos"></div>
+                <div class="card-body"><h3>Granos Selectos</h3><p>100% café colombiano de origen único. Trabajamos directamente con productores para garantizar calidad y trazabilidad en cada grano.</p></div>
+            </div></div>
+        </div>
+        <button class="carousel-btn next" data-carousel="equipo">&#8250;</button>
+    </div>
+    <div class="carousel-dots" id="dots-equipo"></div>
+</section>
+
+<!-- ===== COMIDA carousel ===== -->
+<section id="comida" class="food-sec">
+    <div class="sec-head"><h2>Acompaña tu Café</h2><p>Delicias frescas horneadas diariamente</p></div>
+    <div class="carousel-wrap">
+        <button class="carousel-btn prev" data-carousel="comida">&#8249;</button>
+        <div class="carousel-track" id="track-comida">
+            <div class="carousel-slide"><div class="food-card">
+                <div class="food-badge">Popular</div>
+                <div class="card-img"><img src="images/croassant.jpg" alt="Croissant"></div>
+                <div class="card-body"><h4>Croissant Artesanal</h4><p>Hojaldrado perfecto, mantequilla francesa. Crujiente por fuera, suave por dentro.</p><span class="food-price">$5.500</span></div>
+            </div></div>
+            <div class="carousel-slide"><div class="food-card">
+                <div class="food-badge">Nuevo</div>
+                <div class="card-img"><img src="images/avocadotoast.jpg" alt="Avocado toast"></div>
+                <div class="card-body"><h4>Avocado Toast</h4><p>Pan de masa madre, aguacate fresco, huevo pochado y semillas.</p><span class="food-price">$12.000</span></div>
+            </div></div>
+            <div class="carousel-slide"><div class="food-card">
+                <div class="card-img"><img src="images/Brownie.jpg" alt="Brownie"></div>
+                <div class="card-body"><h4>Brownie de Chocolate</h4><p>Chocolate belga 70% cacao. Intenso, húmedo y decadente.</p><span class="food-price">$6.000</span></div>
+            </div></div>
+            <div class="carousel-slide"><div class="food-card">
+                <div class="card-img"><img src="images/sandwich.jpg" alt="Sandwich"></div>
+                <div class="card-body"><h4>Sandwich Campesino</h4><p>Pollo, queso, tomate, lechuga en pan de la casa. Perfecto para el almuerzo.</p><span class="food-price">$14.000</span></div>
+            </div></div>
+            <div class="carousel-slide"><div class="food-card">
+                <div class="food-badge">Favorito</div>
+                <div class="card-img"><img src="images/muffins.jpg" alt="Muffin"></div>
+                <div class="card-body"><h4>Muffin de Arándanos</h4><p>Receta tradicional americana con arándanos frescos y toque de limón.</p><span class="food-price">$5.000</span></div>
+            </div></div>
+            <div class="carousel-slide"><div class="food-card">
+                <div class="card-img"><img src="images/crumbl.jpg" alt="Galletas"></div>
+                <div class="card-body"><h4>Cruml cookies</h4><p>Mix de lechugas, tomate cherry, queso feta, aceitunas y vinagreta balsámica.</p><span class="food-price">$13.000</span></div>
+            </div></div>
+        </div>
+        <button class="carousel-btn next" data-carousel="comida">&#8250;</button>
+    </div>
+    <div class="carousel-dots" id="dots-comida"></div>
+</section>
+
+<!-- ===== BEBIDAS carousel ===== -->
+<section id="bebidas" class="bebidas-sec">
+    <div class="sec-head light">
+        <h2>Nuestras Bebidas</h2>
+        <p>Preparado con paciencia, servido con amor</p>
+    </div>
+
+    <div class="carousel-wrap">
+        <button class="carousel-btn prev" data-carousel="bebidas">&#8249;</button>
+
+        <div class="carousel-track" id="track-bebidas">
+
+            <div class="carousel-slide">
+                <div class="bebida-card">
+                    <div class="card-img">
+                        <img src="images/cafe-expreso.jpg" alt="Espresso ONA">
+                    </div>
+                    <div class="card-body">
+                        <h4>Espresso ONA</h4>
+                        <p>Intenso y aromático, extraído con precisión</p>
+                        <span class="price">$4.500</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <div class="bebida-card">
+                    <div class="card-img">
+                        <img src="images/cappuccino.jpg" alt="Cappuccino">
+                    </div>
+                    <div class="card-body">
+                        <h4>Cappuccino</h4>
+                        <p>Equilibrio perfecto, arte en espuma</p>
+                        <span class="price">$6.500</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <div class="bebida-card">
+                    <div class="card-img">
+                        <img src="images/latte.jpg" alt="Latte Artístico">
+                    </div>
+                    <div class="card-body">
+                        <h4>Latte Artístico</h4>
+                        <p>Suave, cremoso y visualmente único</p>
+                        <span class="price">$7.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <div class="bebida-card">
+                    <div class="card-img">
+                        <img src="images/flat-white.jpg" alt="Flat White">
+                    </div>
+                    <div class="card-body">
+                        <h4>Flat White</h4>
+                        <p>Textura aterciopelada, sabor intenso</p>
+                        <span class="price">$7.500</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <div class="bebida-card">
+                    <div class="card-img">
+                        <img src="images/coldbrew.jpg" alt="Cold Brew">
+                    </div>
+                    <div class="card-body">
+                        <h4>Cold Brew</h4>
+                        <p>Infusión en frío por 18 horas, suave y refrescante</p>
+                        <span class="price">$8.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <div class="bebida-card">
+                    <div class="card-img">
+                        <img src="images/affogato.jpg" alt="Affogato">
+                    </div>
+                    <div class="card-body">
+                        <h4>Affogato</h4>
+                        <p>Helado de vainilla ahogado en espresso caliente</p>
+                        <span class="price">$9.000</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-btn next" data-carousel="bebidas">&#8250;</button>
+    </div>
+
+    <div class="carousel-dots dots-light" id="dots-bebidas"></div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+    <h2>¿Listo para disfrutar el mejor café?</h2>
+    <p>Haz tu pedido ahora mismo por WhatsApp y recógelo en minutos. También hacemos reservas para grupos y eventos especiales.</p>
+    <a href="https://wa.me/56933004410?text=Hola%20ONA%20Café,%20quisiera%20hacer%20un%20pedido" target="_blank" class="cta-wa">💬 Pedir por WhatsApp</a>
+</section>
+
+<!-- Contacto -->
+<section id="contacto" class="contact-sec">
+    <div class="contact-grid">
+        <div>
+            <h2>Encuéntranos</h2>
+            <p>Ven a visitarnos y descubre por qué somos la cafetería favorita del barrio. Te esperamos con una taza recién preparada.</p>
+            <div class="c-details">
+                <div class="c-item"><div class="c-icon">📍</div><div><h4>Ubicación</h4><p>Calle 85 #15-32<br>Bogotá, Colombia</p></div></div>
+                <div class="c-item"><div class="c-icon">⏰</div><div><h4>Horario</h4><p>Lunes a Viernes: 7:00am – 8:00pm<br>Sábados y Domingos: 8:00am – 9:00pm</p></div></div>
+                <div class="c-item"><div class="c-icon">📱</div><div><h4>Contacto</h4><p>+56 9 3300 4410<br>hola@onacafe.co</p></div></div>
+                <div class="c-item"><div class="c-icon">💬</div><div><h4>WhatsApp</h4><p><a href="https://wa.me/56933004410" target="_blank" style="color:#25D366;text-decoration:none;font-weight:600;">Chatea con nosotros</a></p></div></div>
+            </div>
+        </div>
+        <div class="map-box">
+            <div class="map-ph">📍</div>
+            <a href="https://wa.me/56933004410?text=Hola%20ONA%20Café,%20quisiera%20información" target="_blank" class="btn-primary" style="text-align:center;">Contáctanos por WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <img src="/mnt/user-data/uploads/1770039352746_image.png" alt="ONA Café" class="footer-logo">
+            <p>Inspirados por la sabiduría de la tortuga, creamos experiencias de café excepcionales. Cada taza es un viaje de paciencia y calidad.</p>
+            <div class="socials">
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Facebook">📘</a>
+                <a href="https://wa.me/56933004410" target="_blank" title="WhatsApp">💬</a>
+                <a href="#" title="TikTok">🎵</a>
+            </div>
+        </div>
+        <div>
+            <h4>enlaces</h4>
+            <ul>
+                <li><a href="#nosotros">Sobre Nosotros</a></li>
+                <li><a href="#comida">Comida</a></li>
+                <li><a href="#bebidas">Bebidas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contacto</h4>
+            <ul>
+                <li><a href="tel:+56933004410">+56 9 3300 4410</a></li>
+                <li><a href="mailto:hola@onacafe.co">hola@onacafe.co</a></li>
+                <li><a href="https://wa.me/56933004410" target="_blank">WhatsApp</a></li>
+                <li><a href="#">Calle 85 #15-32, Bogotá</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bot"><p>&copy; 2026 ONA Café. Todos los derechos reservados. Hecho con ❤️ y paciencia en Bogotá.</p></div>
+</footer>
+
+<!-- ===== CAROUSEL JS ===== -->
+<script>
+(function(){
+    const state = {};                          // { id: { track, total, idx, maxIdx, vis, timer } }
+
+    function visCount(){
+        const w = innerWidth;
+        return w < 700 ? 1 : w < 1024 ? 2 : 3;
+    }
+
+    /* ── init / re-init one carousel ── */
+    function init(id){
+        const track  = document.getElementById('track-'+id);
+        const total  = track.children.length;
+        const vis    = visCount();
+        const maxIdx = Math.max(total - vis, 0);
+
+        // preserve current index if possible, else reset
+        const prev = state[id];
+        const idx  = prev && prev.idx <= maxIdx ? prev.idx : 0;
+        if(prev && prev.timer) clearInterval(prev.timer);
+
+        state[id] = { track, total, idx, maxIdx, vis, timer: null };
+
+        buildDots(id);
+        render(id);
+        startTimer(id);
+    }
+
+    /* ── dots ── */
+    function buildDots(id){
+        const container = document.getElementById('dots-'+id);
+        container.innerHTML = '';
+        const s = state[id];
+        for(let i = 0; i <= s.maxIdx; i++){
+            const btn = document.createElement('button');
+            btn.className = 'dot' + (i === s.idx ? ' active' : '');
+            btn.addEventListener('click', ()=> goTo(id, i));
+            container.appendChild(btn);
+        }
+    }
+
+    /* ── render position + active dot ── */
+    function render(id){
+        const s   = state[id];
+        const pct = (100 / s.vis) * s.idx;
+        s.track.style.transform = 'translateX(-' + pct + '%)';
+        document.querySelectorAll('#dots-'+id+' .dot').forEach((d,i)=>
+            d.classList.toggle('active', i === s.idx)
+        );
+    }
+
+    /* ── navigation ── */
+    function goTo(id, i){
+        const s = state[id];
+        s.idx = i;
+        render(id);
+        restartTimer(id);
+    }
+    function step(id, dir){
+        const s    = state[id];
+        let next = s.idx + dir;
+        if(next < 0)          next = s.maxIdx;
+        else if(next > s.maxIdx) next = 0;
+        goTo(id, next);
+    }
+
+    /* ── auto-play ── */
+    function startTimer(id){
+        state[id].timer = setInterval(()=> step(id, 1), 3500);
+    }
+    function restartTimer(id){
+        clearInterval(state[id].timer);
+        startTimer(id);
+    }
+
+    /* ── wire buttons via event delegation ── */
+    document.addEventListener('click', function(e){
+        const btn = e.target.closest('.carousel-btn');
+        if(!btn) return;
+        const id  = btn.dataset.carousel;
+        const dir = btn.classList.contains('prev') ? -1 : 1;
+        if(id) step(id, dir);
+    });
+
+    /* ── boot ── */
+    function boot(){
+        ['equipo','comida','bebidas'].forEach(init);
+    }
+    if(document.readyState === 'loading')
+        document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+
+    /* ── resize → re-init ── */
+    let rTimer;
+    addEventListener('resize',()=>{
+        clearTimeout(rTimer);
+        rTimer = setTimeout(boot, 250);
+    });
+})();
+</script>
+</body>
+</html>
